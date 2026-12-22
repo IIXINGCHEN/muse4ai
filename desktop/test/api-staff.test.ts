@@ -773,6 +773,20 @@ describe("AC-TSK-07 the same request twice", () => {
   }, 60_000);
 });
 
+describe("issue #39 — listing employees needs only the lowest permission", () => {
+  it("a View status key and a Create and cancel key both list employees; a 403 from an Origin header names origin_forbidden, not the permission", async () => {
+    await bienKich();
+    for (const call of [read, gen, staff]) {
+      const r = await call("GET", "/v1/employees");
+      expect(r.status).toBe(200);
+      expect(r.json.employees.map((e: { handle: string }) => e.handle)).toContain("bien-kich");
+    }
+    const browser = await gen("GET", "/v1/employees", { headers: { origin: "https://example.com" } });
+    expect(browser.status).toBe(403);
+    expect(browser.json.code).toBe("origin_forbidden");
+  });
+});
+
 describe("AC-TSK-11 whose tasks a key sees", () => {
   it("only the ones it gave; another key's code is 404 like a code that does not exist — to read, reply, cancel, rerun and wait; the staff key sees all", async () => {
     await bienKich();

@@ -89,6 +89,7 @@ One employee works on several tasks at once — up to the parallel-jobs setting 
 | `queue_full` (429) | The key has 400 unfinished tasks | Let some end before giving more. |
 | `too_many_waits` (429) | The key holds 40 waits at once | Wait for fewer tasks in parallel. |
 | `insufficient_scope` (403) | The permission is too low for this call | Tell the user which permission the call needs. |
+| `origin_forbidden` (403) | The call carried an `Origin` header, as a web page or a web-fetch tool sends | Call from a script, the `muse4ai` command or your MCP connection. The key's permission is not the cause. |
 | `not_found` (404) | No such employee or task — or the task was given by another key | Check the handle or code; do not guess codes. |
 | `waiting_account` (status) | The account is signed out, out of usage or not attached | Tell the user to sign it in again or switch the employee in Muse4AI. The task then runs by itself. Do not assign again. |
 | `truncated: true` in `result` | The answer was cut | The full text is among the task's files. |

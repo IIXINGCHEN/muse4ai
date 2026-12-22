@@ -129,6 +129,20 @@ export const DOCS_AGENTS_STAFF: DocArticle[] = [
         },
       },
       {
+        q: { en: "I get 403, but the code is not insufficient_scope.", vi: "Tôi nhận 403 nhưng mã lỗi không phải insufficient_scope.", zh: "我收到 403，但错误代码不是 insufficient_scope。" },
+        a: {
+          en: "Read the code field of the answer. origin_forbidden means the call carried an Origin header, as a web page or a web-fetch tool sends; call from a script, the muse4ai command or your agent’s MCP connection instead. forbidden_network means the caller is outside your private network. An answer with no code that is also missing from the request log in Settings never reached Muse4AI.",
+          vi: "Hãy đọc trường code trong câu trả lời. origin_forbidden nghĩa là lời gọi có header Origin, như trang web hoặc công cụ web-fetch vẫn gửi; hãy gọi từ script, lệnh muse4ai hoặc kết nối MCP của agent. forbidden_network nghĩa là nơi gọi nằm ngoài mạng riêng của bạn. Câu trả lời không có code và cũng không có trong nhật ký yêu cầu ở Cài đặt thì chưa hề tới Muse4AI.", zh: "请读取响应中的 code 字段。origin_forbidden 表示调用带有 Origin 请求头，网页或 web-fetch 工具会发送它；请改用脚本、muse4ai 命令或 Agent 的 MCP 连接来调用。forbidden_network 表示调用方不在你的私有网络内。没有 code 且未出现在“设置”的请求日志中的响应，说明请求并未到达 Muse4AI。",
+        },
+      },
+      {
+        q: { en: "My agent tries to click and type in the Muse4AI window.", vi: "Agent của tôi tìm cách bấm và gõ vào cửa sổ Muse4AI.", zh: "我的 Agent 试图在 Muse4AI 窗口中点击和输入。" },
+        a: {
+          en: "Operating the window is not how an agent works with Muse4AI, and the agent’s own safety checks may stop it. Connect it through MCP, the REST API or the muse4ai command: each assigns a task to an employee by handle and returns the answer.",
+          vi: "Điều khiển cửa sổ không phải là cách agent làm việc với Muse4AI, và bước kiểm an toàn của chính agent có thể chặn lại. Hãy kết nối qua MCP, REST API hoặc lệnh muse4ai: cả ba đều giao việc cho nhân viên theo tên gọi và trả về câu trả lời.", zh: "操作窗口不是 Agent 使用 Muse4AI 的方式，Agent 自身的安全检查也可能会阻止它。请通过 MCP、REST API 或 muse4ai 命令连接：三者都能按代号给员工派任务并返回回答。",
+        },
+      },
+      {
         q: { en: "A task code I can see in the app answers 404 not_found.", vi: "Mã việc tôi thấy trong app lại trả 404 not_found.", zh: "我在应用中能看到的任务代码返回 404 not_found。" },
         a: {
           en: "Each key sees only the tasks it assigned; someone else’s code looks exactly like one that does not exist. A Manage employees key sees every task.",

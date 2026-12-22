@@ -19,5 +19,7 @@
 | `idempotency_conflict` | The `request_id` was already used for a different assignment | Use a new `request_id` for new work; reuse one only to repeat the very same call. |
 | `employee_busy` | The employee is changing account | Wait the seconds in `Retry-After`, then send the same call again. |
 | `insufficient_scope` | The key's permission is too low for that employee or task call | Tell the user which permission is needed (see `employees.md`); do not try other tools to get around it. |
+| 403 with `origin_forbidden` | The call carried an `Origin` header, as a web page or a web-fetch tool sends; the key's permission is not the cause | Call from a script, the `muse4ai` command or your MCP connection. |
+| A safety check stops you from clicking or typing in the Muse4AI window | Operating the window is not how an agent works with Muse4AI | Use MCP, the REST API or the `muse4ai` command; each assigns a task to an employee and returns the answer. |
 | A task code answers `not_found` | The task was given by another key, or the code is wrong | Use the code `task_create` returned to you. Do not guess codes. |
 | Task `failed` after it was sent | Muse may already have answered | Ask the user before `task_rerun`; a second answer uses usage again. |
